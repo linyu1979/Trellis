@@ -23,7 +23,8 @@ export type AITool =
   | "droid"
   | "pi"
   | "reasonix"
-  | "zcode";
+  | "zcode"
+  | "omp";
 
 /**
  * Template directory categories
@@ -45,7 +46,8 @@ export type TemplateDir =
   | "droid"
   | "pi"
   | "reasonix"
-  | "zcode";
+  | "zcode"
+  | "omp";
 
 /**
  * CLI flag names for platform selection (e.g., --claude, --cursor, --kilo, --kiro, --gemini, --antigravity)
@@ -67,7 +69,8 @@ export type CliFlag =
   | "droid"
   | "pi"
   | "reasonix"
-  | "zcode";
+  | "zcode"
+  | "omp";
 
 /**
  * Template context for placeholder resolution.
@@ -406,6 +409,22 @@ export const AI_TOOLS: Record<AITool, AIToolConfig> = {
       agentCapable: true,
       hasHooks: false,
       cliFlag: "zcode",
+    },
+  },
+  omp: {
+    name: "Oh My Pi",
+    templateDirs: ["common", "omp"],
+    configDir: ".omp",
+    cliFlag: "omp",
+    defaultChecked: false,
+    hasPythonHooks: false,
+    templateContext: {
+      cmdRefPrefix: "/trellis:",
+      executorAI: "Bash scripts or Task calls",
+      userActionLabel: "Slash commands",
+      agentCapable: true,
+      hasHooks: true,
+      cliFlag: "omp",
     },
   },
 };
