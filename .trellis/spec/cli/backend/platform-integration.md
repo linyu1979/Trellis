@@ -796,6 +796,7 @@ These are now **automatically derived** from the registry:
 | Droid | `/trellis:xxx` | Markdown (`.md`) | `/trellis:finish-work` |
 | Devin | `/trellis-xxx` | Markdown (`.md`) + `SKILL.md` | `/trellis-finish-work` |
 | Pi Agent | `/trellis-xxx` prompt templates + `/skill:<name>` skills | Markdown (`.md`) + `SKILL.md` + TypeScript extension | `/trellis-finish-work` |
+| OMP | `/trellis-xxx` | Markdown (`.md` with YAML frontmatter: `description` + optional `argument-hint`) | `/trellis-finish-work` |
 
 When creating platform templates, ensure references match the platform's interaction format and file format.
 
@@ -811,7 +812,7 @@ Commands emitted by `resolveCommands(ctx)` / `resolveAllAsSkills(ctx)` in `src/c
 
 **Rule**: filter is by `ctx.agentCapable`, not `hasHooks`. `agentCapable` is authoritative because it also correlates with "has a session-start mechanism" (Python hook or JS plugin).
 
-- Agent-capable: `claude-code, cursor, opencode, codex, kiro, gemini, qoder, codebuddy, copilot, droid, pi`
+- Agent-capable: `claude-code, cursor, opencode, codex, kiro, gemini, qoder, codebuddy, copilot, droid, pi, omp`
 - Agent-less: `kilo, antigravity, devin`
 
 ## Subagent Context Injection: Hook-based vs Pull-based vs Extension-backed
