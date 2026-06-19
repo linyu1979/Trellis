@@ -34,6 +34,7 @@ import { configureDroid } from "./droid.js";
 import { configurePi, collectPiTemplates } from "./pi.js";
 import { configureReasonix, collectReasonixTemplates } from "./reasonix.js";
 import { configureZcode, collectZcodeTemplates } from "./zcode.js";
+import { configureOmp, collectOmpTemplates } from "./omp.js";
 
 // Shared utilities
 import {
@@ -457,6 +458,10 @@ const PLATFORM_FUNCTIONS: Record<AITool, PlatformFunctions> = {
   zcode: {
     configure: configureZcode,
     collectTemplates: () => collectZcodeTemplates(),
+  },
+  omp: {
+    configure: configureOmp,
+    collectTemplates: () => collectOmpTemplates(),
   },
 };
 
